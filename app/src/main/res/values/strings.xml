@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Beauty</string>
+    <string name="voice_lock_verified">Owner Verified</string>
+    <string name="voice_lock_mismatch">Owner voice mismatch</string>
+    <string name="voice_lock_enrollment_title">Enroll Owner Voice</string>
+    <string name="voice_lock_enrollment_subtitle">Record 3 short phrases locally so Beauty only obeys your voice.</string>
+    <string name="mode_confirm_first">Confirm First</string>
+    <string name="mode_autonomous">Autonomous</string>
+    <string name="state_idle">Idle</string>
+    <string name="state_listening">Listening</string>
+    <string name="state_verifying">Verifying Owner</string>
+    <string name="state_thinking">Thinking</string>
+    <string name="state_speaking">Speaking</string>
+    <string name="state_executing">Executing</string>
+    <string name="state_blocked">Blocked</string>
+    <string name="tier3_warning">Requires Native Module / OS Permission</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_system">System</string>
+    <string name="cd_avatar_core">Beauty orbital AI avatar</string>
+    <string name="cd_hero_banner">Cosmic orbital backdrop</string>
+    <string name="cd_mic_button">Speak to Beauty</string>
+    <string name="cd_barge_in">Interrupt speaking and listen</string>
+    <string name="cd_cancel_command">Cancel active command</string>
+</resources>

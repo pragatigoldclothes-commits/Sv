@@ -1,0 +1,6 @@
+{
+  "name": "Beauty",
+  "description": "Multilingual Hindi, Hinglish, and English voice-locked personal AI assistant with cosmic orbital UI, memory graph, tiered action router, and diagnostics center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

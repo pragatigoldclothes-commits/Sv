@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated owner profile scoped strictly to the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Owner display name." },
+        "email": { "type": "string", "description": "Owner email (PII, owner-read only)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Memory": {
+      "title": "Memory",
+      "description": "User memory item stored in Beauty's Memory Graph.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "title": { "type": "string", "description": "Short memory title." },
+        "content": { "type": "string", "description": "Memory content body." },
+        "category": { "type": "string", "description": "Category label (Personal, Work, Prefs, Family)." },
+        "tags": { "type": "string", "description": "Comma-separated tags." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "content", "category", "tags", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Reminder, alarm, note, or live countdown timer owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "type": { "type": "string", "enum": ["REMINDER", "ALARM", "NOTE", "TIMER"] },
+        "title": { "type": "string", "description": "Task or timer title." },
+        "detail": { "type": "string", "description": "Optional details." },
+        "targetTimeLabel": { "type": "string", "description": "Human-readable time or duration label." },
+        "durationSeconds": { "type": "integer", "description": "Total timer duration in seconds." },
+        "remainingSeconds": { "type": "integer", "description": "Remaining countdown seconds." },
+        "running": { "type": "boolean", "description": "Whether timer is actively counting down." },
+        "done": { "type": "boolean", "description": "Whether task or timer is completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "type", "title", "detail", "targetTimeLabel", "durationSeconds", "remainingSeconds", "running", "done", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Security and activity audit entry with voice verification score.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "command": { "type": "string", "description": "Executed or blocked command summary." },
+        "status": { "type": "string", "enum": ["VERIFIED", "BLOCKED", "EXECUTED", "DRAFTED", "BRIDGE_REQUIRED", "CANCELLED"] },
+        "voiceScorePercent": { "type": "integer", "description": "Voice similarity score 0-100." },
+        "tier": { "type": "string", "description": "Action tier label (CORE, LOCK, GEMINI, TIER 1, TIER 2, TIER 3)." },
+        "detail": { "type": "string", "description": "Diagnostic detail message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "command", "status", "voiceScorePercent", "tier", "detail", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Conversation transcript entry between Owner and Beauty.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "sender": { "type": "string", "enum": ["USER", "BEAUTY", "SYSTEM"] },
+        "text": { "type": "string", "description": "Message text body." },
+        "tier": { "type": "string", "description": "Optional action tier badge." },
+        "actionType": { "type": "string", "description": "Optional action type identifier." },
+        "actionTitle": { "type": "string", "description": "Optional action card title." },
+        "actionRecipient": { "type": "string", "description": "Optional message/call recipient." },
+        "actionPayload": { "type": "string", "description": "Optional action payload or draft text." },
+        "actionStatus": { "type": "string", "description": "Optional status (PENDING_APPROVAL, COMPLETED, REQUIRES_BRIDGE, CANCELLED, BLOCKED, READY_AUTO)." },
+        "voiceScorePercent": { "type": "integer", "description": "Optional voice verification score 0-100." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "sender", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner profile document (owner-only read/write)."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/Memory" },
+      "description": "Personal memories scoped per authenticated user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Reminders, alarms, notes, and timers scoped per authenticated user."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Security and activity audit logs scoped per authenticated user."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat transcript and action cards scoped per authenticated user."
+    }
+  }
+}

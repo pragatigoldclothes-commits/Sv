@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-beauty-286278b3-1134-4501-928e-d57a452ee592</string>
+    <string name="recaptcha_site_key" translatable="false">6LclLVMuAAAAACpCC5DsKKg3oCXtk4VZIa3-J5NI</string>
+</resources>
